@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>윤쩡 언니 생일 축하 메시지 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  min-height:100vh;
+  background: #fffde7;
+  font-family:'Gaegu',cursive;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* confetti bg */
+.bg-ribbon {
+  position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;
+}
+.ribbon {
+  position:absolute;
+  width:18px; height:36px;
+  border-radius:4px;
+  opacity:0.35;
+  animation:ribbonFloat linear infinite;
+}
+@keyframes ribbonFloat {
+  0%{transform:translateY(-40px) rotate(0deg); opacity:0.4}
+  100%{transform:translateY(110vh) rotate(360deg); opacity:0}
+}
+
+.wrap {
+  position:relative; z-index:1;
+  max-width:480px; margin:0 auto;
+  padding:40px 24px 60px;
+}
+
+/* header */
+.top-title {
+  font-family:'Nanum Pen Script',cursive;
+  font-size:32px;
+  color:#e8507a;
+  text-align:center;
+  margin-bottom:6px;
+  line-height:1.4;
+}
+.top-sub {
+  text-align:center;
+  font-size:17px;
+  color:#b09090;
+  margin-bottom:32px;
+}
+
+/* step indicator */
+.steps {
+  display:flex; justify-content:center; gap:8px; margin-bottom:32px;
+}
+.step-dot {
+  width:10px; height:10px; border-radius:50%;
+  background:#ffc2d1; transition:all 0.3s;
+}
+.step-dot.active { background:#e8507a; transform:scale(1.3); }
+.step-dot.done { background:#ffb347; }
+
+/* cards */
+.step-card {
+  display:none;
+  background:white;
+  border-radius:28px;
+  padding:32px 24px;
+  box-shadow:6px 6px 0 #ffc2d1, 0 2px 20px rgba(255,133,161,0.1);
+  border:2px solid #ffc2d1;
+  animation:cardIn 0.4s ease;
+}
+.step-card.active { display:block; }
+@keyframes cardIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+.step-title {
+  font-size:22px; font-weight:700; color:#3d2b4f;
+  text-align:center; margin-bottom:24px;
+}
+.step-title span { color:#e8507a; }
+
+/* candle grid */
+.candle-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
+  margin-bottom:8px;
+}
+.candle-opt {
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  padding:14px 8px; border-radius:18px;
+  border:2.5px solid #f0e0e8;
+  cursor:pointer; transition:all 0.2s;
+  background:#fff;
+}
+.candle-opt:hover { transform:translateY(-4px); border-color:#ffc2d1; }
+.candle-opt.selected { border-color:#e8507a; background:#fff0f5; box-shadow:0 0 0 3px rgba(232,80,122,0.15); }
+.candle-opt svg { width:44px; height:60px; }
+.candle-name { font-size:13px; color:#7a5060; }
+
+/* nickname input */
+.input-wrap { margin-bottom:18px; }
+.input-label { font-size:16px; color:#7a5060; margin-bottom:8px; display:block; }
+.input-field {
+  width:100%; padding:14px 16px;
+  border:2.5px solid #ffc2d1; border-radius:16px;
+  font-family:'Gaegu',cursive; font-size:18px;
+  color:#3d2b4f; outline:none; background:#fff9fb;
+  transition:border-color 0.2s;
+}
+.input-field:focus { border-color:#e8507a; }
+
+/* message textarea */
+.msg-textarea {
+  width:100%; min-height:160px;
+  padding:16px; border:2.5px dashed #ffc2d1; border-radius:16px;
+  font-family:'Gaegu',cursive; font-size:18px;
+  color:#3d2b4f; resize:none; outline:none; background:#fffdf5;
+  line-height:1.7; transition:border-color 0.2s;
+}
+.msg-textarea:focus { border-color:#e8507a; }
+.char-count { text-align:right; font-size:14px; color:#c0a0a0; margin-top:6px; }
+
+/* buttons */
+.btn-next {
+  width:100%; padding:16px;
+  background:linear-gradient(135deg,#ff85a1,#e8507a);
+  color:white; border:none; border-radius:18px;
+  font-family:'Gaegu',cursive; font-size:21px; font-weight:700;
+  cursor:pointer; margin-top:20px;
+  box-shadow:0 6px 18px rgba(232,80,122,0.3), 3px 3px 0 rgba(232,80,122,0.25);
+  transition:transform 0.15s, box-shadow 0.15s;
+  position:relative; overflow:hidden;
+}
+.btn-next::before { content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.2),transparent); }
+.btn-next:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(232,80,122,0.35); }
+.btn-next:active { transform:translateY(1px); }
+.btn-next:disabled { opacity:0.5; cursor:not-allowed; transform:none; }
+
+.btn-back {
+  width:100%; padding:12px;
+  background:transparent; color:#c0a0b0;
+  border:2px solid #ffc2d1; border-radius:18px;
+  font-family:'Gaegu',cursive; font-size:17px;
+  cursor:pointer; margin-top:10px;
+  transition:all 0.2s;
+}
+.btn-back:hover { background:#fff0f5; color:#e8507a; }
+
+/* success screen */
+#success-screen {
+  display:none; text-align:center; padding:20px 0;
+  animation:cardIn 0.5s ease;
+}
+.success-cake { font-size:80px; margin-bottom:16px; animation:cakeBob 2s ease-in-out infinite; }
+@keyframes cakeBob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.success-title {
+  font-family:'Nanum Pen Script',cursive;
+  font-size:36px; color:#e8507a; margin-bottom:12px;
+}
+.success-msg { font-size:18px; color:#7a5060; line-height:1.8; margin-bottom:24px; }
+.success-candle-preview {
+  display:inline-flex; flex-direction:column; align-items:center;
+  background:#fff0f5; border:2px solid #ffc2d1;
+  border-radius:20px; padding:16px 28px; margin-bottom:20px;
+  box-shadow:3px 3px 0 #ffc2d1;
+}
+.preview-name { font-size:20px; color:#e8507a; font-weight:700; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<div class="bg-ribbon" id="bg-ribbon"></div>
+
+<div class="wrap">
+  <div class="top-title">🎂 윤쩡 언니에게<br>축하 메시지를 남겨요!</div>
+  <div class="top-sub">생일 케이크 촛불에 올라갈 거예요 🕯️</div>
+
+  <div class="steps">
+    <div class="step-dot active" id="dot-0"></div>
+    <div class="step-dot" id="dot-1"></div>
+    <div class="step-dot" id="dot-2"></div>
+  </div>
+
+  <!-- STEP 1: 닉네임 -->
+  <div class="step-card active" id="step-0">
+    <div class="step-title">닉네임을 <span>입력</span>해주세요!</div>
+    <div class="input-wrap">
+      <label class="input-label">이름 또는 별명</label>
+      <input class="input-field" id="nickname-input" type="text" placeholder="예) 솔이동생, 미나 등" maxlength="10">
+    </div>
+    <button class="btn-next" onclick="goStep(1)" id="btn-step0">다음으로 →</button>
+  </div>
+
+  <!-- STEP 2: 캔들 색 선택 -->
+  <div class="step-card" id="step-1">
+    <div class="step-title">캔들 색상을 <span>선택</span>해주세요!</div>
+    <div class="candle-grid" id="candle-grid">
+      <!-- JS로 생성 -->
+    </div>
+    <button class="btn-next" onclick="goStep(2)" id="btn-step1" disabled>다음으로 →</button>
+    <button class="btn-back" onclick="goStep(0)">← 이전</button>
+  </div>
+
+  <!-- STEP 3: 메시지 -->
+  <div class="step-card" id="step-2">
+    <div class="step-title">💌 메시지를 남겨주세요!</div>
+    <textarea class="msg-textarea" id="msg-input" placeholder="따뜻한 메시지를 남겨주세요!&#10;&#10;150자 이내" maxlength="150"></textarea>
+    <div class="char-count"><span id="char-now">0</span> / 150</div>
+    <button class="btn-next" onclick="submitMessage()" id="btn-step2" disabled>작성 완료 🎉</button>
+    <button class="btn-back" onclick="goStep(1)">← 이전</button>
+  </div>
+
+  <!-- SUCCESS -->
+  <div id="success-screen">
+    <div class="success-cake">🎂</div>
+    <div class="success-title">메시지가 전달됐어요!</div>
+    <div class="success-candle-preview">
+      <svg id="preview-candle-svg" width="40" height="56" viewBox="0 0 40 56"></svg>
+      <div class="preview-name" id="preview-name"></div>
+    </div>
+    <div class="success-msg">
+      윤쩡 언니 케이크 촛불에<br>
+      <strong id="preview-nick"></strong>님의 이름이 올라갔어요 🌟<br>
+      3월 23일에 확인할 수 있을 거예요!
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ---- CANDLE COLORS ----
+const CANDLES = [
+  { id:'red',   name:'빨강캔들', body:'#ffb3b3', stripe:'#ff7070', flame:'#ff6b35' },
+  { id:'purple',name:'보라캔들', body:'#d4a8f0', stripe:'#b076d8', flame:'#9b6abf' },
+  { id:'orange',name:'주황캔들', body:'#ffd4a0', stripe:'#ffaa50', flame:'#ff8c00' },
+  { id:'blue',  name:'파랑캔들', body:'#a8c8f0', stripe:'#6090d8', flame:'#4070c0' },
+  { id:'mint',  name:'민트캔들', body:'#a8e8d0', stripe:'#60c8a0', flame:'#30a880' },
+  { id:'sky',   name:'하늘캔들', body:'#b8e8ff', stripe:'#70c8f0', flame:'#40a8e0' },
+];
+
+let selectedCandle = null;
+let currentStep = 0;
+
+// Draw candle SVG
+function candleSVG(c, w=44, h=60) {
+  return `<svg width="${w}" height="${h}" viewBox="0 0 44 60" xmlns="http://www.w3.org/2000/svg">
+    <!-- flame -->
+    <ellipse cx="22" cy="7" rx="5" ry="7" fill="${c.flame}" opacity="0.9"/>
+    <ellipse cx="22" cy="9" rx="2.5" ry="4" fill="#fff7aa" opacity="0.7"/>
+    <!-- wick -->
+    <line x1="22" y1="13" x2="22" y2="17" stroke="#555" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- body -->
+    <rect x="10" y="17" width="24" height="36" rx="5" fill="${c.body}"/>
+    <!-- stripe -->
+    <line x1="10" y1="26" x2="34" y2="26" stroke="${c.stripe}" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="10" y1="34" x2="34" y2="34" stroke="${c.stripe}" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    <line x1="10" y1="42" x2="34" y2="42" stroke="${c.stripe}" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    <!-- shine -->
+    <rect x="15" y="19" width="5" height="28" rx="3" fill="white" opacity="0.25"/>
+    <!-- base -->
+    <rect x="7" y="52" width="30" height="6" rx="3" fill="${c.stripe}" opacity="0.5"/>
+  </svg>`;
+}
+
+// Build candle grid
+function buildCandleGrid() {
+  const grid = document.getElementById('candle-grid');
+  grid.innerHTML = '';
+  CANDLES.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'candle-opt';
+    div.dataset.id = c.id;
+    div.innerHTML = candleSVG(c) + `<span class="candle-name">${c.name}</span>`;
+    div.onclick = () => selectCandle(c.id, div);
+    grid.appendChild(div);
+  });
+}
+
+function selectCandle(id, el) {
+  document.querySelectorAll('.candle-opt').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedCandle = CANDLES.find(c => c.id === id);
+  document.getElementById('btn-step1').disabled = false;
+}
+
+// Step navigation
+function goStep(n) {
+  if (n === 1 && !document.getElementById('nickname-input').value.trim()) {
+    document.getElementById('nickname-input').focus();
+    return;
+  }
+  document.getElementById('step-' + currentStep).classList.remove('active');
+  document.getElementById('dot-' + currentStep).classList.remove('active');
+  document.getElementById('dot-' + currentStep).classList.add('done');
+  currentStep = n;
+  document.getElementById('step-' + currentStep).classList.add('active');
+  document.getElementById('dot-' + currentStep).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Char count
+document.addEventListener('DOMContentLoaded', () => {
+  buildCandleGrid();
+  buildRibbons();
+
+  const msgInput = document.getElementById('msg-input');
+  msgInput.addEventListener('input', () => {
+    const len = msgInput.value.length;
+    document.getElementById('char-now').textContent = len;
+    document.getElementById('btn-step2').disabled = len < 5;
+  });
+
+  document.getElementById('nickname-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') goStep(1);
+  });
+});
+
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwRqcuQCW3VxmgzwxaCUZqXqIEZOFN7FLWJ37cB1JmtVUVgZq3tMzfUL1zLFGSNjJjQoA/exec';
+
+// Submit
+async function submitMessage() {
+  const nick = document.getElementById('nickname-input').value.trim();
+  const msg = document.getElementById('msg-input').value.trim();
+  if (!nick || !msg || !selectedCandle) return;
+
+  const btn = document.getElementById('btn-step2');
+  btn.disabled = true;
+  btn.textContent = '전송 중... 🌸';
+
+  try {
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        nick,
+        msg,
+        candle: selectedCandle.id,
+        date: new Date().toLocaleDateString('ko-KR')
+      })
+    });
+  } catch(e) {
+    console.log('전송 완료 (no-cors)');
+  }
+
+  // Show success
+  document.getElementById('step-2').classList.remove('active');
+  const success = document.getElementById('success-screen');
+  success.style.display = 'block';
+  document.getElementById('preview-name').textContent = nick;
+  document.getElementById('preview-nick').textContent = nick;
+  const svgWrap = document.querySelector('.success-candle-preview');
+  svgWrap.querySelector('svg,div')?.remove();
+  const div = document.createElement('div');
+  div.innerHTML = candleSVG(selectedCandle, 56, 72);
+  svgWrap.insertBefore(div, svgWrap.querySelector('.preview-name'));
+  launchConfetti();
+}
+
+// Confetti
+function launchConfetti() {
+  const colors = ['#ff85a1','#ffc2d1','#ffb347','#b5ead7','#e8d5f5','#fff3b0'];
+  for (let i = 0; i < 50; i++) {
+    setTimeout(() => {
+      const p = document.createElement('div');
+      p.style.cssText = `position:fixed;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;
+        background:${colors[Math.floor(Math.random()*colors.length)]};
+        left:${Math.random()*100}vw;top:-20px;z-index:9999;pointer-events:none;
+        border-radius:${Math.random()>0.5?'50%':'2px'};
+        animation:confettiFall ${2+Math.random()*2}s linear forwards`;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 4000);
+    }, i * 40);
+  }
+}
+
+// Ribbons
+function buildRibbons() {
+  const colors = ['#ffb3c6','#ffd6a5','#caffbf','#a0c4ff','#e8d5f5','#fdffb6'];
+  const wrap = document.getElementById('bg-ribbon');
+  for (let i = 0; i < 18; i++) {
+    const r = document.createElement('div');
+    r.className = 'ribbon';
+    r.style.cssText = `
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${5+Math.random()*6}s;
+      animation-delay:-${Math.random()*8}s;
+      width:${10+Math.random()*12}px;
+      height:${20+Math.random()*24}px;
+      border-radius:${Math.random()*8}px;
+      transform:rotate(${Math.random()*60-30}deg);
+    `;
+    wrap.appendChild(r);
+  }
+}
+</script>
+
+<style>
+@keyframes confettiFall {
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(100vh) rotate(540deg);opacity:0}
+}
+</style>
+</body>
+</html>
